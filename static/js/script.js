@@ -67,3 +67,56 @@ if (photoInput)
 // Scroll to Bottom
 const conversationThread = document.querySelector(".room__box");
 if (conversationThread) conversationThread.scrollTop = conversationThread.scrollHeight;
+
+// Theme toggle: persist preference in localStorage and apply on load
+const themeToggle = document.getElementById('theme-toggle');
+const themeKey = 'studybuddy_theme';
+
+function applyTheme(theme) {
+  if (theme === 'light') {
+    document.body.classList.add('light');
+  } else {
+    document.body.classList.remove('light');
+  }
+  updateThemeIcon(theme);
+}
+
+function updateThemeIcon(theme) {
+  if (!themeToggle) return;
+  const icon = document.getElementById('theme-icon');
+  if (!icon) return;
+  if (theme === 'light') {
+    // show moon (switch to dark)
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="currentColor"></path>';
+  } else {
+    // show sun (switch to light)
+    icon.innerHTML = '<path d="M6.76 4.84l-1.8-1.79L3.17 5.84l1.79 1.79 1.8-2.79zM1 13h3v-2H1v2zm10 9h2v-3h-2v3zm7.03-2.03l1.79 1.79 1.79-1.79-1.79-1.79-1.79 1.79zM20 13h3v-2h-3v2zM12 6a6 6 0 100 12 6 6 0 000-12z" fill="currentColor"></path>';
+  }
+}
+
+// On load: read saved preference or system preference
+(function() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(themeKey);
+  } catch (e) {
+    // ignore
+  }
+  if (saved === 'light' || saved === 'dark') {
+    applyTheme(saved);
+  } else {
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    applyTheme(prefersLight ? 'light' : 'dark');
+  }
+})();
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const isLight = document.body.classList.contains('light');
+    const newTheme = isLight ? 'dark' : 'light';
+    applyTheme(newTheme);
+    try {
+      localStorage.setItem(themeKey, newTheme);
+    } catch (e) {}
+  });
+}

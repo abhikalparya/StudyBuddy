@@ -1,3 +1,4 @@
+/* Keep minimal — main colors are defined in style.css variables */
 body{
-    background-color: aquamarine;
+    background-color: var(--color-bg);
 }
