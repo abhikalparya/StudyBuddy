@@ -14,6 +14,21 @@
   --color-error: #fc4b0b;
 }
 
+/* Light theme overrides (applied when `body` has the `light` class) */
+body.light {
+  --color-main: #1f8feb;
+  --color-main-light: #e6f6ff;
+  --color-dark: #0f1720;
+  --color-dark-medium: #2b3440;
+  --color-dark-light: #56606f;
+  --color-light: #0b0b0b;
+  --color-gray: #6b6b6b;
+  --color-light-gray: #3b3b3b;
+  --color-bg: #ffffff;
+  --color-success: #17b978;
+  --color-error: #d64545;
+}
+
 /*========== base styles ==========*/
 
 * {
@@ -50,6 +65,7 @@ body {
   color: var(--color-light-gray);
   background-color: var(--color-bg);
   min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 img {

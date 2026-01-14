@@ -84,3 +84,28 @@ pip install -r requirements.txt
 ```bash
 python manage.py runserver
 ```
+
+## ⚙️ Run with Make
+
+- **Run locally:**
+
+```bash
+make run
+```
+
+- **Notes:**
+	- On first run the `Makefile` creates a virtual environment in `.venv` and installs `requirements.txt`.
+	- If you don't have `make` (common on Windows), run these commands instead:
+
+```bash
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt   # Windows
+.venv\Scripts\python manage.py runserver 0.0.0.0:8000
+```
+
+Or on Unix/macOS:
+
+```bash
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python manage.py runserver 0.0.0.0:8000
+```
